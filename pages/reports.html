@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - Reports & MIS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/reports.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>NOC PORTAL</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tickets.html">All Tickets</a>
+        <a href="create-ticket.html">Create Ticket</a>
+        <a href="events.html">Alarm & Events</a>
+        <a href="incidents.html">Incident Management</a>
+        <a href="sla.html">SLA Management</a>
+        <a href="changes.html">Change Requests</a>
+        <a href="problems.html">Problem & RCA</a>
+        <a href="assets.html">Assets & Inventory</a>
+        <a href="knowledge-base.html">Knowledge Base</a>
+        <a href="reports.html" class="active">Reports & MIS</a>
+        <a href="users.html">Users & Roles</a>
+        <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Reports & MIS</h2>
+                <p>NOC operational performance and management reports</p>
+            </div>
+
+            <div>
+                <span>NOC Admin</span>
+                <button onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Date Filter -->
+        <section class="report-filter">
+
+            <div>
+                <label for="reportStartDate">From Date</label>
+                <input type="date" id="reportStartDate">
+            </div>
+
+            <div>
+                <label for="reportEndDate">To Date</label>
+                <input type="date" id="reportEndDate">
+            </div>
+
+            <button onclick="generateReport()">
+                Generate Report
+            </button>
+
+            <button class="export-btn" onclick="exportReport()">
+                Export CSV
+            </button>
+
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="report-summary">
+
+            <div class="report-card">
+                <h3 id="reportTotalTickets">0</h3>
+                <p>Total Tickets</p>
+            </div>
+
+            <div class="report-card">
+                <h3 id="reportOpenTickets">0</h3>
+                <p>Open Tickets</p>
+            </div>
+
+            <div class="report-card">
+                <h3 id="reportResolvedTickets">0</h3>
+                <p>Resolved Tickets</p>
+            </div>
+
+            <div class="report-card">
+                <h3 id="reportClosedTickets">0</h3>
+                <p>Closed Tickets</p>
+            </div>
+
+        </section>
+
+        <!-- Ticket Status Report -->
+        <section class="report-container">
+
+            <div class="report-heading">
+                <h2>Ticket Status Report</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Ticket Count</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketStatusReport">
+                        <!-- JavaScript displays report -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Priority Report -->
+        <section class="report-container">
+
+            <div class="report-heading">
+                <h2>Priority-wise Ticket Report</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>Description</th>
+                            <th>Ticket Count</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="priorityReport">
+                        <!-- JavaScript displays report -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Incident Report -->
+        <section class="report-container">
+
+            <div class="report-heading">
+                <h2>Incident Management Report</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Incident Status</th>
+                            <th>Incident Count</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="incidentReport">
+                        <!-- JavaScript displays report -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- SLA Report -->
+        <section class="report-container">
+
+            <div class="report-heading">
+                <h2>SLA Performance Report</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SLA Category</th>
+                            <th>Ticket Count</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="slaReport">
+                        <!-- JavaScript displays report -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/reports.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - Problem Management</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/problems.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NOC PORTAL</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tickets.html">All Tickets</a>
+        <a href="create-ticket.html">Create Ticket</a>
+        <a href="events.html">Alarm & Events</a>
+        <a href="incidents.html">Incident Management</a>
+        <a href="sla.html">SLA Management</a>
+        <a href="changes.html">Change Requests</a>
+        <a href="problems.html" class="active">Problem & RCA</a>
+        <a href="assets.html">Assets & Inventory</a>
+        <a href="knowledge-base.html">Knowledge Base</a>
+        <a href="reports.html">Reports & MIS</a>
+        <a href="users.html">Users & Roles</a>
+        <a href="settings.html">Settings</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Problem Management & RCA</h2>
+                <p>Identify recurring issues and manage root cause analysis</p>
+            </div>
+            <div>
+                <span>NOC Admin</span>
+                <button onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <section class="problem-summary">
+            <div class="problem-card">
+                <h3 id="totalProblems">0</h3>
+                <p>Total Problems</p>
+            </div>
+            <div class="problem-card">
+                <h3 id="openProblems">0</h3>
+                <p>Open Problems</p>
+            </div>
+            <div class="problem-card">
+                <h3 id="investigatingProblems">0</h3>
+                <p>Under Investigation</p>
+            </div>
+            <div class="problem-card">
+                <h3 id="resolvedProblems">0</h3>
+                <p>Resolved Problems</p>
+            </div>
+        </section>
+
+        <section class="problem-container">
+            <div class="problem-heading">
+                <h2>Problem Records</h2>
+                <button class="create-problem-btn" onclick="openProblemForm()">
+                    + Create Problem
+                </button>
+            </div>
+
+            <div class="problem-filters">
+                <input type="text" id="problemSearch"
+                       placeholder="Search Problem ID or Title">
+
+                <select id="problemPriorityFilter">
+                    <option value="">All Priorities</option>
+                    <option value="P1">P1 - Critical</option>
+                    <option value="P2">P2 - High</option>
+                    <option value="P3">P3 - Medium</option>
+                    <option value="P4">P4 - Low</option>
+                </select>
+
+                <select id="problemStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="Investigating">Investigating</option>
+                    <option value="Known Error">Known Error</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem ID</th>
+                            <th>Problem Title</th>
+                            <th>Related Ticket / Incident</th>
+                            <th>Priority</th>
+                            <th>Assigned Team</th>
+                            <th>Root Cause Status</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="problemTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Create Problem Modal -->
+    <div class="problem-modal" id="problemFormModal">
+        <div class="problem-modal-content">
+
+            <button class="close-btn" onclick="closeProblemForm()">&times;</button>
+            <h2>Create Problem Record</h2>
+
+            <form id="problemForm">
+
+                <label>Problem Title *</label>
+                <input type="text" id="problemTitle" required
+                       placeholder="Enter problem title">
+
+                <label>Related Ticket / Incident ID</label>
+                <input type="text" id="relatedRecord"
+                       placeholder="Example: NOC-00001 or INC-1001">
+
+                <label>Priority *</label>
+                <select id="problemPriority" required>
+                    <option value="">Select Priority</option>
+                    <option value="P1">P1 - Critical</option>
+                    <option value="P2">P2 - High</option>
+                    <option value="P3">P3 - Medium</option>
+                    <option value="P4">P4 - Low</option>
+                </select>
+
+                <label>Assigned Team *</label>
+                <input type="text" id="problemTeam" required
+                       placeholder="Enter investigation team">
+
+                <label>Assigned Engineer</label>
+                <input type="text" id="problemEngineer"
+                       placeholder="Enter engineer name">
+
+                <label>Affected Service / CI</label>
+                <input type="text" id="problemService"
+                       placeholder="Enter affected service or device">
+
+                <label>Problem Description *</label>
+                <textarea id="problemDescription" rows="3" required
+                          placeholder="Describe the recurring issue"></textarea>
+
+                <label>Temporary Workaround</label>
+                <textarea id="problemWorkaround" rows="3"
+                          placeholder="Enter temporary workaround if available"></textarea>
+
+                <p id="problemFormMessage"></p>
+
+                <button type="submit" class="submit-problem-btn">
+                    Create Problem
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Problem Details Modal -->
+    <div class="problem-modal" id="problemDetailsModal">
+        <div class="problem-modal-content">
+
+            <button class="close-btn" onclick="closeProblemDetails()">&times;</button>
+            <h2>Problem Details & RCA</h2>
+
+            <div id="problemDetails"></div>
+
+            <hr>
+
+            <h3>Investigation & RCA Update</h3>
+
+            <label>Update Problem Status</label>
+            <select id="updateProblemStatus">
+                <option value="Open">Open</option>
+                <option value="Investigating">Investigating</option>
+                <option value="Known Error">Known Error</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <label>Root Cause Analysis *</label>
+            <textarea id="rootCause" rows="3"
+                      placeholder="Describe the identified root cause"></textarea>
+
+            <label>Permanent Solution</label>
+            <textarea id="permanentSolution" rows="3"
+                      placeholder="Enter the permanent corrective action"></textarea>
+
+            <label>Investigation Remarks</label>
+            <textarea id="problemRemarks" rows="3"
+                      placeholder="Add investigation updates"></textarea>
+
+            <button class="submit-problem-btn" onclick="saveProblemUpdate()">
+                Save RCA Update
+            </button>
+
+            <hr>
+
+            <h3>Investigation History</h3>
+            <div id="problemHistory">
+                No investigation history available.
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/problems.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>

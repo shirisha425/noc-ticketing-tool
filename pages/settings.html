@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - Settings</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>NOC PORTAL</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tickets.html">All Tickets</a>
+            <a href="create-ticket.html">Create Ticket</a>
+            <a href="events.html">Alarm & Events</a>
+            <a href="incidents.html">Incident Management</a>
+            <a href="sla.html">SLA Management</a>
+            <a href="changes.html">Change Requests</a>
+            <a href="problems.html">Problem & RCA</a>
+            <a href="assets.html">Assets & Inventory</a>
+            <a href="knowledge-base.html">Knowledge Base</a>
+            <a href="reports.html">Reports & MIS</a>
+            <a href="users.html">Users & Roles</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>System Settings</h1>
+                <p>Configure your NOC ticketing application</p>
+            </div>
+
+            <div class="admin-info">
+                <span>NOC Admin</span>
+                <button class="logout-btn" onclick="logoutAdmin()">
+                    Logout
+                </button>
+            </div>
+
+        </header>
+
+        <div class="settings-container">
+
+            <!-- GENERAL SETTINGS -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <h2>General Settings</h2>
+                    <p>Basic application information</p>
+                </div>
+
+                <form id="generalSettingsForm">
+
+                    <div class="settings-grid">
+
+                        <div>
+                            <label for="companyName">Company Name</label>
+                            <input
+                                type="text"
+                                id="companyName"
+                                placeholder="Enter company name">
+                        </div>
+
+                        <div>
+                            <label for="applicationName">Application Name</label>
+                            <input
+                                type="text"
+                                id="applicationName"
+                                placeholder="NOC Ticketing Tool">
+                        </div>
+
+                        <div>
+                            <label for="adminEmail">Administrator Email</label>
+                            <input
+                                type="email"
+                                id="adminEmail"
+                                placeholder="admin@company.com">
+                        </div>
+
+                        <div>
+                            <label for="ticketPrefix">Ticket ID Prefix</label>
+                            <input
+                                type="text"
+                                id="ticketPrefix"
+                                placeholder="NOC">
+                        </div>
+
+                        <div>
+                            <label for="defaultPriority">Default Ticket Priority</label>
+                            <select id="defaultPriority">
+                                <option value="P1">P1 - Critical</option>
+                                <option value="P2">P2 - High</option>
+                                <option value="P3" selected>P3 - Medium</option>
+                                <option value="P4">P4 - Low</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="timezone">Time Zone</label>
+                            <select id="timezone">
+                                <option value="Asia/Kolkata">India Standard Time</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-actions">
+                        <button type="submit" class="save-btn">
+                            Save General Settings
+                        </button>
+                    </div>
+
+                    <p id="generalSettingsMessage" class="settings-message"></p>
+
+                </form>
+
+            </section>
+
+            <!-- SLA SETTINGS -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <h2>SLA Warning Settings</h2>
+                    <p>Configure percentage thresholds for SLA warnings</p>
+                </div>
+
+                <form id="slaSettingsForm">
+
+                    <div class="settings-grid">
+
+                        <div>
+                            <label for="slaWarning1">First Warning (%)</label>
+                            <input
+                                type="number"
+                                id="slaWarning1"
+                                min="1"
+                                max="99"
+                                value="50"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="slaWarning2">Second Warning (%)</label>
+                            <input
+                                type="number"
+                                id="slaWarning2"
+                                min="1"
+                                max="99"
+                                value="75"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="slaWarning3">Critical Warning (%)</label>
+                            <input
+                                type="number"
+                                id="slaWarning3"
+                                min="1"
+                                max="99"
+                                value="90"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-actions">
+                        <button type="submit" class="save-btn">
+                            Save SLA Settings
+                        </button>
+                    </div>
+
+                    <p id="slaSettingsMessage" class="settings-message"></p>
+
+                </form>
+
+            </section>
+
+            <!-- NOTIFICATION SETTINGS -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <h2>Notification Preferences</h2>
+                    <p>Select which notification preferences should be enabled</p>
+                </div>
+
+                <form id="notificationSettingsForm">
+
+                    <div class="notification-option">
+                        <div>
+                            <strong>New Ticket Notification</strong>
+                            <p>Notifications when a new ticket is created</p>
+                        </div>
+
+                        <input type="checkbox" id="newTicketNotification">
+                    </div>
+
+                    <div class="notification-option">
+                        <div>
+                            <strong>SLA Warning Notification</strong>
+                            <p>Notifications when an SLA warning occurs</p>
+                        </div>
+
+                        <input type="checkbox" id="slaNotification">
+                    </div>
+
+                    <div class="notification-option">
+                        <div>
+                            <strong>Critical Alarm Notification</strong>
+                            <p>Notifications for critical network alarms</p>
+                        </div>
+
+                        <input type="checkbox" id="alarmNotification">
+                    </div>
+
+                    <div class="notification-option">
+                        <div>
+                            <strong>Incident Escalation Notification</strong>
+                            <p>Notifications when incidents are escalated</p>
+                        </div>
+
+                        <input type="checkbox" id="incidentNotification">
+                    </div>
+
+                    <div class="settings-actions">
+                        <button type="submit" class="save-btn">
+                            Save Notification Settings
+                        </button>
+                    </div>
+
+                    <p id="notificationSettingsMessage" class="settings-message"></p>
+
+                </form>
+
+            </section>
+
+            <!-- RESET SETTINGS -->
+            <section class="settings-card reset-card">
+
+                <div class="settings-heading">
+                    <h2>Reset Settings</h2>
+                    <p>Restore the default application settings</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="reset-btn"
+                    onclick="resetSettings()">
+
+                    Reset All Settings
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="../js/auth-guard.js"></script>
+<script src="../js/settings.js"></script>
+
+<script>
+    function logoutAdmin() {
+        sessionStorage.removeItem("nocAdminLoggedIn");
+        localStorage.removeItem("nocAdminRemembered");
+        window.location.href = "admin-login.html";
+    }
+</script>
+
+</body>
+</html>

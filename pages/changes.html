@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - Change Request Management</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/changes.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>NOC PORTAL</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tickets.html">All Tickets</a>
+        <a href="create-ticket.html">Create Ticket</a>
+        <a href="events.html">Alarm & Events</a>
+        <a href="incidents.html">Incident Management</a>
+        <a href="sla.html">SLA Management</a>
+        <a href="changes.html" class="active">Change Requests</a>
+        <a href="problems.html">Problem & RCA</a>
+        <a href="assets.html">Assets & Inventory</a>
+        <a href="knowledge-base.html">Knowledge Base</a>
+        <a href="reports.html">Reports & MIS</a>
+        <a href="users.html">Users & Roles</a>
+        <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h2>Change Request Management</h2>
+                <p>Manage planned network and infrastructure changes</p>
+            </div>
+
+            <div>
+                <span>NOC Admin</span>
+                <button onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="change-summary">
+
+            <div class="change-card">
+                <h3 id="totalChanges">0</h3>
+                <p>Total Requests</p>
+            </div>
+
+            <div class="change-card">
+                <h3 id="pendingChanges">0</h3>
+                <p>Pending Approval</p>
+            </div>
+
+            <div class="change-card">
+                <h3 id="approvedChanges">0</h3>
+                <p>Approved</p>
+            </div>
+
+            <div class="change-card">
+                <h3 id="completedChanges">0</h3>
+                <p>Completed</p>
+            </div>
+
+        </section>
+
+        <!-- CHANGE REQUEST TABLE -->
+        <section class="change-container">
+
+            <div class="change-heading">
+                <div>
+                    <h2>All Change Requests</h2>
+                    <p>View, create and track change requests</p>
+                </div>
+
+                <button
+                    class="create-change-btn"
+                    onclick="openChangeForm()">
+                    + Create Change Request
+                </button>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="change-filters">
+
+                <input
+                    type="text"
+                    id="changeSearch"
+                    placeholder="Search Change ID or Title">
+
+                <select id="changeTypeFilter">
+                    <option value="">All Change Types</option>
+                    <option value="Normal">Normal</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Emergency">Emergency</option>
+                </select>
+
+                <select id="changeStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Pending Approval">Pending Approval</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Change ID</th>
+                            <th>Title</th>
+                            <th>Change Type</th>
+                            <th>Risk</th>
+                            <th>Requested By</th>
+                            <th>Planned Start</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="changeTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CREATE CHANGE MODAL -->
+    <div class="change-modal" id="changeFormModal">
+
+        <div class="change-modal-content">
+
+            <button class="close-btn" onclick="closeChangeForm()">
+                &times;
+            </button>
+
+            <h2>Create Change Request</h2>
+
+            <form id="changeForm">
+
+                <label>Change Title *</label>
+                <input
+                    type="text"
+                    id="changeTitle"
+                    required
+                    placeholder="Enter change title">
+
+                <label>Change Type *</label>
+                <select id="changeType" required>
+                    <option value="">Select Change Type</option>
+                    <option value="Normal">Normal</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Emergency">Emergency</option>
+                </select>
+
+                <label>Risk Level *</label>
+                <select id="changeRisk" required>
+                    <option value="">Select Risk</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label>Requested By *</label>
+                <input
+                    type="text"
+                    id="requestedBy"
+                    required
+                    placeholder="Enter requester name">
+
+                <label>Assigned Team *</label>
+                <input
+                    type="text"
+                    id="changeTeam"
+                    required
+                    placeholder="Enter assigned team">
+
+                <label>Related Ticket ID</label>
+                <input
+                    type="text"
+                    id="relatedTicket"
+                    placeholder="Enter related ticket ID (optional)">
+
+                <label>Planned Start Date and Time *</label>
+                <input
+                    type="datetime-local"
+                    id="plannedStart"
+                    required>
+
+                <label>Planned End Date and Time *</label>
+                <input
+                    type="datetime-local"
+                    id="plannedEnd"
+                    required>
+
+                <label>Reason for Change *</label>
+                <textarea
+                    id="changeReason"
+                    rows="3"
+                    required
+                    placeholder="Explain why this change is required"></textarea>
+
+                <label>Impact Assessment *</label>
+                <textarea
+                    id="impactAssessment"
+                    rows="3"
+                    required
+                    placeholder="Explain the expected service or customer impact"></textarea>
+
+                <label>Implementation Plan *</label>
+                <textarea
+                    id="implementationPlan"
+                    rows="3"
+                    required
+                    placeholder="Enter implementation steps"></textarea>
+
+                <label>Backout / Rollback Plan *</label>
+                <textarea
+                    id="backoutPlan"
+                    rows="3"
+                    required
+                    placeholder="Explain how to reverse the change if it fails"></textarea>
+
+                <label>Validation Plan *</label>
+                <textarea
+                    id="validationPlan"
+                    rows="3"
+                    required
+                    placeholder="Explain how the change will be verified"></textarea>
+
+                <p id="changeFormMessage"></p>
+
+                <button type="submit" class="submit-change-btn">
+                    Submit Change Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CHANGE DETAILS MODAL -->
+    <div class="change-modal" id="changeDetailsModal">
+
+        <div class="change-modal-content">
+
+            <button class="close-btn" onclick="closeChangeDetails()">
+                &times;
+            </button>
+
+            <h2>Change Request Details</h2>
+
+            <div id="changeDetails"></div>
+
+            <hr>
+
+            <h3>Approval and Status Update</h3>
+
+            <label>Update Change Status</label>
+
+            <select id="updateChangeStatus">
+                <option value="Draft">Draft</option>
+                <option value="Pending Approval">Pending Approval</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <label>Approval / Update Remarks *</label>
+
+            <textarea
+                id="changeRemarks"
+                rows="3"
+                placeholder="Enter approval or implementation remarks"></textarea>
+
+            <button
+                class="submit-change-btn"
+                onclick="saveChangeUpdate()">
+                Save Update
+            </button>
+
+            <hr>
+
+            <h3>Change History</h3>
+
+            <div id="changeHistory"></div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/changes.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>

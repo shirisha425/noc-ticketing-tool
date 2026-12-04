@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Ticket | NOC Ticketing Tool</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/create-ticket.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>NOC PORTAL</h2>
+            <p>Ticketing Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tickets.html">All Tickets</a>
+            <a href="create-ticket.html" class="active">Create Ticket</a>
+            <a href="events.html">Alarm & Events</a>
+            <a href="incidents.html">Incident Management</a>
+            <a href="sla.html">SLA Management</a>
+            <a href="changes.html">Change Requests</a>
+            <a href="problems.html">Problem & RCA</a>
+            <a href="assets.html">Assets & Inventory</a>
+            <a href="knowledge-base.html">Knowledge Base</a>
+            <a href="reports.html">Reports & MIS</a>
+            <a href="users.html">Users & Roles</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div>
+                <h1>Create New Ticket</h1>
+                <p>Register and assign a new customer complaint or service request.</p>
+            </div>
+
+            <div class="header-user">
+                <span>NOC Administrator</span>
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="form-card">
+
+                <div class="form-heading">
+                    <h2>Ticket Information</h2>
+                    <p>Fill in the details below to create a new ticket.</p>
+                </div>
+
+                <form id="ticketForm">
+
+                    <!-- CUSTOMER DETAILS -->
+                    <div class="form-section">
+                        <h3>1. Customer Details</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="customer">
+                                    Customer Name <span class="required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="customer"
+                                    name="customer"
+                                    placeholder="Enter customer name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactPerson">
+                                    Contact Person <span class="required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="contactPerson"
+                                    name="contactPerson"
+                                    placeholder="Enter contact person"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter email address"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mobile">Mobile Number</label>
+                                <input
+                                    type="tel"
+                                    id="mobile"
+                                    name="mobile"
+                                    placeholder="Enter mobile number"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="channel">
+                                    Ticket Source <span class="required">*</span>
+                                </label>
+                                <select id="channel" name="channel" required>
+                                    <option value="">Select Source</option>
+                                    <option value="Email">Email</option>
+                                    <option value="Phone">Phone</option>
+                                    <option value="Customer Portal">Customer Portal</option>
+                                    <option value="NMS Alert">NMS Alert</option>
+                                    <option value="Walk-in">Walk-in</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Customer Location</label>
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    placeholder="Enter location"
+                                >
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- ISSUE DETAILS -->
+                    <div class="form-section">
+                        <h3>2. Issue Details</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="category">
+                                    Category <span class="required">*</span>
+                                </label>
+
+                                <select id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Service / Network">
+                                        Service / Network
+                                    </option>
+                                    <option value="Infra - Temp / Humidity / Power">
+                                        Infra - Temp / Humidity / Power
+                                    </option>
+                                    <option value="Other Enquiry">
+                                        Other Enquiry
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="affectedService">
+                                    Affected Service / CI
+                                </label>
+                                <input
+                                    type="text"
+                                    id="affectedService"
+                                    name="affectedService"
+                                    placeholder="Enter affected service or CI"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="impact">
+                                    Impact <span class="required">*</span>
+                                </label>
+
+                                <select id="impact" name="impact" required>
+                                    <option value="">Select Impact</option>
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="urgency">
+                                    Urgency <span class="required">*</span>
+                                </label>
+
+                                <select id="urgency" name="urgency" required>
+                                    <option value="">Select Urgency</option>
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="priority">Calculated Priority</label>
+                                <input
+                                    type="text"
+                                    id="priority"
+                                    name="priority"
+                                    placeholder="Auto calculated"
+                                    readonly
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">
+                                Issue Description <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="5"
+                                placeholder="Describe the issue in detail..."
+                                required
+                            ></textarea>
+                        </div>
+                    </div>
+
+
+                    <!-- ASSIGNMENT DETAILS -->
+                    <div class="form-section">
+                        <h3>3. Assignment Details</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="assignedTeam">
+                                    Assigned Team <span class="required">*</span>
+                                </label>
+
+                                <select
+                                    id="assignedTeam"
+                                    name="assignedTeam"
+                                    required
+                                >
+                                    <option value="">Select Team</option>
+                                    <option value="L2 Net + Comp Team">
+                                        L2 Net + Comp Team
+                                    </option>
+                                    <option value="L2 Infra Team">
+                                        L2 Infra Team
+                                    </option>
+                                    <option value="Sales Queue">
+                                        Sales Queue
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="assignedEngineer">
+                                    Assigned Engineer
+                                </label>
+
+                                <select
+                                    id="assignedEngineer"
+                                    name="assignedEngineer"
+                                >
+                                    <option value="">Select Engineer</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <p class="form-help">
+                            Only active eligible engineers from the selected team
+                            will be displayed.
+                        </p>
+                    </div>
+
+
+                    <!-- ATTACHMENT -->
+                    <div class="form-section">
+                        <h3>4. Attachments</h3>
+
+                        <div class="form-group">
+                            <label for="attachment">
+                                Upload Supporting File
+                            </label>
+
+                            <input
+                                type="file"
+                                id="attachment"
+                                name="attachment"
+                                accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.txt"
+                            >
+
+                            <small>
+                                Optional: Attach screenshots, documents or logs.
+                            </small>
+                        </div>
+                    </div>
+
+
+                    <!-- FORM MESSAGE -->
+                    <div id="formMessage" class="form-message"></div>
+
+
+                    <!-- BUTTONS -->
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="btn-secondary"
+                        >
+                            Clear Form
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                        >
+                            Create Ticket
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/auth-guard.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/create-ticket.js"></script>
+
+<script>
+    function logoutAdmin() {
+        sessionStorage.removeItem("nocAdminLoggedIn");
+        localStorage.removeItem("nocAdminRemembered");
+        window.location.href = "admin-login.html";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - Users & Roles</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/users.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>NOC PORTAL</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tickets.html">All Tickets</a>
+        <a href="create-ticket.html">Create Ticket</a>
+        <a href="events.html">Alarm & Events</a>
+        <a href="incidents.html">Incident Management</a>
+        <a href="sla.html">SLA Management</a>
+        <a href="changes.html">Change Requests</a>
+        <a href="problems.html">Problem & RCA</a>
+        <a href="assets.html">Assets & Inventory</a>
+        <a href="knowledge-base.html">Knowledge Base</a>
+        <a href="reports.html">Reports & MIS</a>
+        <a href="users.html" class="active">Users & Roles</a>
+        <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Users & Roles Management</h2>
+                <p>Manage NOC employees and system access</p>
+            </div>
+
+            <div>
+                <span>NOC Admin</span>
+                <button onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="user-summary">
+
+            <div class="user-card">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users</p>
+            </div>
+
+            <div class="user-card">
+                <h3 id="activeUsers">0</h3>
+                <p>Active Users</p>
+            </div>
+
+            <div class="user-card">
+                <h3 id="inactiveUsers">0</h3>
+                <p>Inactive Users</p>
+            </div>
+
+            <div class="user-card">
+                <h3 id="adminUsers">0</h3>
+                <p>Administrators</p>
+            </div>
+
+        </section>
+
+        <!-- User Actions -->
+        <section class="user-toolbar">
+
+            <div class="user-filters">
+
+                <input
+                    type="text"
+                    id="userSearch"
+                    placeholder="Search name, email or employee ID"
+                >
+
+                <select id="userRoleFilter">
+                    <option value="">All Roles</option>
+                    <option value="Admin">Admin</option>
+                    <option value="NOC Head">NOC Head</option>
+                    <option value="Manager">Manager</option>
+                    <option value="L1 Engineer">L1 Engineer</option>
+                    <option value="L2 Engineer">L2 Engineer</option>
+                    <option value="L3 Engineer">L3 Engineer</option>
+                </select>
+
+                <select id="userStatusFilter">
+                    <option value="">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+            </div>
+
+            <button class="add-user-btn" onclick="openUserForm()">
+                + Add New User
+            </button>
+
+        </section>
+
+        <!-- Users Table -->
+        <section class="user-container">
+
+            <div class="section-heading">
+                <h2>Employee Details</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Team</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTableBody">
+                        <!-- JavaScript displays users -->
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="userFormModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Add New User</h2>
+                <button type="button" onclick="closeUserForm()">X</button>
+            </div>
+
+            <form id="userForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Employee Name *</label>
+                        <input type="text" id="userName" required>
+                    </div>
+
+                    <div>
+                        <label>Email Address *</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+
+                    <div>
+                        <label>Employee ID *</label>
+                        <input type="text" id="employeeId" required>
+                    </div>
+
+                    <div>
+                        <label>Contact Number</label>
+                        <input type="tel" id="userContact">
+                    </div>
+
+                    <div>
+                        <label>Role *</label>
+                        <select id="userRole" required>
+                            <option value="">Select Role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="NOC Head">NOC Head</option>
+                            <option value="Manager">Manager</option>
+                            <option value="L1 Engineer">L1 Engineer</option>
+                            <option value="L2 Engineer">L2 Engineer</option>
+                            <option value="L3 Engineer">L3 Engineer</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Assigned Team *</label>
+                        <select id="userTeam" required>
+                            <option value="">Select Team</option>
+                            <option value="NOC Team">NOC Team</option>
+                            <option value="L1 Support">L1 Support</option>
+                            <option value="L2 Net + Comp Team">L2 Net + Comp Team</option>
+                            <option value="L2 Infra Team">L2 Infra Team</option>
+                            <option value="L3 Support">L3 Support</option>
+                            <option value="Management">Management</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Status</label>
+                        <select id="userStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeUserForm()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save User
+                    </button>
+                </div>
+
+                <p id="userFormMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal" id="userDetailsModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>User Details</h2>
+                <button type="button" onclick="closeUserDetails()">X</button>
+            </div>
+
+            <div id="userDetails"></div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" onclick="closeUserDetails()">
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/users.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>

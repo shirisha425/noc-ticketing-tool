@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - Knowledge Base</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/knowledge-base.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>NOC PORTAL</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tickets.html">All Tickets</a>
+        <a href="create-ticket.html">Create Ticket</a>
+        <a href="events.html">Alarm & Events</a>
+        <a href="incidents.html">Incident Management</a>
+        <a href="sla.html">SLA Management</a>
+        <a href="changes.html">Change Requests</a>
+        <a href="problems.html">Problem & RCA</a>
+        <a href="assets.html">Assets & Inventory</a>
+        <a href="knowledge-base.html" class="active">Knowledge Base</a>
+        <a href="reports.html">Reports & MIS</a>
+        <a href="users.html">Users & Roles</a>
+        <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Knowledge Base</h2>
+                <p>Technical documentation and troubleshooting solutions</p>
+            </div>
+
+            <div>
+                <span>NOC Admin</span>
+                <button onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="kb-summary">
+
+            <div class="kb-card">
+                <h3 id="totalArticles">0</h3>
+                <p>Total Articles</p>
+            </div>
+
+            <div class="kb-card">
+                <h3 id="publishedArticles">0</h3>
+                <p>Published Articles</p>
+            </div>
+
+            <div class="kb-card">
+                <h3 id="draftArticles">0</h3>
+                <p>Draft Articles</p>
+            </div>
+
+            <div class="kb-card">
+                <h3 id="totalViews">0</h3>
+                <p>Total Views</p>
+            </div>
+
+        </section>
+
+        <!-- Knowledge Base Container -->
+        <section class="kb-container">
+
+            <div class="kb-heading">
+                <h2>Knowledge Articles</h2>
+
+                <button
+                    class="add-article-btn"
+                    onclick="openArticleForm()">
+                    + Create Article
+                </button>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="kb-filters">
+
+                <input
+                    type="text"
+                    id="articleSearch"
+                    placeholder="Search title, keywords or content">
+
+                <select id="articleCategoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Network">Network</option>
+                    <option value="Router">Router</option>
+                    <option value="Switch">Switch</option>
+                    <option value="Server">Server</option>
+                    <option value="Security">Security</option>
+                    <option value="General">General</option>
+                </select>
+
+                <select id="articleStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Published">Published</option>
+                    <option value="Draft">Draft</option>
+                </select>
+
+            </div>
+
+            <!-- Articles Table -->
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Article ID</th>
+                            <th>Article Title</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Views</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="articleTableBody">
+                        <!-- JavaScript displays articles -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Create Article Modal -->
+    <div class="kb-modal" id="articleFormModal">
+
+        <div class="kb-modal-content">
+
+            <button class="close-btn" onclick="closeArticleForm()">
+                &times;
+            </button>
+
+            <h2>Create Knowledge Article</h2>
+
+            <form id="articleForm">
+
+                <label>Article Title *</label>
+                <input
+                    type="text"
+                    id="articleTitle"
+                    required
+                    placeholder="Example: Router Connectivity Troubleshooting">
+
+                <label>Category *</label>
+                <select id="articleCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Network">Network</option>
+                    <option value="Router">Router</option>
+                    <option value="Switch">Switch</option>
+                    <option value="Server">Server</option>
+                    <option value="Security">Security</option>
+                    <option value="General">General</option>
+                </select>
+
+                <label>Keywords</label>
+                <input
+                    type="text"
+                    id="articleKeywords"
+                    placeholder="Example: Router, Connectivity, Ping">
+
+                <label>Problem Description *</label>
+                <textarea
+                    id="articleProblem"
+                    rows="3"
+                    required
+                    placeholder="Describe the issue or error"></textarea>
+
+                <label>Possible Cause</label>
+                <textarea
+                    id="articleCause"
+                    rows="3"
+                    placeholder="Describe possible causes"></textarea>
+
+                <label>Troubleshooting Steps *</label>
+                <textarea
+                    id="articleSteps"
+                    rows="5"
+                    required
+                    placeholder="Enter troubleshooting steps one by one"></textarea>
+
+                <label>Solution</label>
+                <textarea
+                    id="articleSolution"
+                    rows="3"
+                    placeholder="Enter the recommended solution"></textarea>
+
+                <label>Author</label>
+                <input
+                    type="text"
+                    id="articleAuthor"
+                    placeholder="Enter author name">
+
+                <label>Article Status *</label>
+                <select id="articleStatus" required>
+                    <option value="Draft">Draft</option>
+                    <option value="Published">Published</option>
+                </select>
+
+                <p id="articleFormMessage"></p>
+
+                <button type="submit" class="submit-article-btn">
+                    Save Article
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Article Details Modal -->
+    <div class="kb-modal" id="articleDetailsModal">
+
+        <div class="kb-modal-content">
+
+            <button class="close-btn" onclick="closeArticleDetails()">
+                &times;
+            </button>
+
+            <h2>Knowledge Article Details</h2>
+
+            <div id="articleDetails"></div>
+
+            <button
+                class="submit-article-btn"
+                onclick="closeArticleDetails()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/knowledge-base.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>

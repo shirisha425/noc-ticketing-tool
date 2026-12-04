@@ -1,0 +1,197 @@
+
+/* NOC ADMIN LOGIN PAGE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.login-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #eaf1fa, #dce7f5);
+}
+
+/* LOGIN CARD */
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 38px 35px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(23, 43, 77, 0.13);
+    border: 1px solid #e5eaf0;
+}
+
+/* BRAND */
+
+.brand-mark {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #172b4d;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    margin: 0 auto 20px;
+}
+
+/* HEADING */
+
+.login-card h1 {
+    text-align: center;
+    color: #172b4d;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.login-card .muted {
+    text-align: center;
+    color: #7b8798;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+/* FORM */
+
+.login-card form label {
+    display: block;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-card form input[type="text"],
+.login-card form input[type="password"] {
+    width: 100%;
+    height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 18px;
+    background: #ffffff;
+}
+
+.login-card form input:focus {
+    border-color: #2878c7;
+    box-shadow: 0 0 0 3px rgba(40, 120, 199, 0.1);
+}
+
+/* PASSWORD FIELD */
+
+.password-wrap {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px !important;
+}
+
+.text-button {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    background: transparent;
+    border: none;
+    color: #1769aa;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.text-button:hover {
+    color: #0d4778;
+}
+
+/* REMEMBER ME */
+
+.login-card form label.remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: normal;
+    margin: 0 0 20px;
+    cursor: pointer;
+}
+
+.remember input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* LOGIN BUTTON */
+
+.primary.full {
+    width: 100%;
+    height: 45px;
+    background: #1769aa;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.primary.full:hover {
+    background: #12568e;
+}
+
+/* LOGIN MESSAGE */
+
+.form-message {
+    font-size: 13px;
+    text-align: center;
+    margin-top: 13px;
+    color: #dc3545;
+}
+
+/* DEMO LOGIN */
+
+.demo-hint {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f2f6fb;
+    border: 1px solid #e0e8f2;
+    border-radius: 7px;
+    color: #526174;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.demo-hint b {
+    color: #172b4d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    body.login-body {
+        padding: 15px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 22px;
+    }
+}

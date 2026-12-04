@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC - SLA Management</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sla.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>NOC PORTAL</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tickets.html">All Tickets</a>
+        <a href="create-ticket.html">Create Ticket</a>
+        <a href="events.html">Alarm & Events</a>
+        <a href="incidents.html">Incident Management</a>
+        <a href="sla.html" class="active">SLA Management</a>
+        <a href="changes.html">Change Requests</a>
+        <a href="problems.html">Problem & RCA</a>
+        <a href="assets.html">Assets & Inventory</a>
+        <a href="knowledge-base.html">Knowledge Base</a>
+        <a href="reports.html">Reports & MIS</a>
+        <a href="users.html">Users & Roles</a>
+        <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h2>SLA Management</h2>
+                <p>Monitor ticket response and resolution targets</p>
+            </div>
+
+            <div>
+                <span>NOC Admin</span>
+                <button onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="sla-summary">
+
+            <div class="sla-card">
+                <h3 id="totalSLATickets">0</h3>
+                <p>Total SLA Tickets</p>
+            </div>
+
+            <div class="sla-card">
+                <h3 id="withinSLATickets">0</h3>
+                <p>Within SLA</p>
+            </div>
+
+            <div class="sla-card">
+                <h3 id="warningSLATickets">0</h3>
+                <p>SLA Warning</p>
+            </div>
+
+            <div class="sla-card">
+                <h3 id="breachedSLATickets">0</h3>
+                <p>SLA Breached</p>
+            </div>
+
+        </section>
+
+        <!-- SLA TRACKING -->
+        <section class="sla-container">
+
+            <div class="sla-heading">
+                <div>
+                    <h2>SLA Tracking</h2>
+                    <p>Track response and resolution SLA for tickets</p>
+                </div>
+
+                <button
+                    onclick="refreshSLA()"
+                    class="refresh-btn">
+                    Refresh SLA
+                </button>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="sla-filters">
+
+                <input
+                    type="text"
+                    id="slaSearch"
+                    placeholder="Search Ticket ID or Customer"
+                >
+
+                <select id="slaPriorityFilter">
+                    <option value="">All Priorities</option>
+                    <option value="P1">P1 - Critical</option>
+                    <option value="P2">P2 - High</option>
+                    <option value="P3">P3 - Medium</option>
+                    <option value="P4">P4 - Low</option>
+                </select>
+
+                <select id="slaStatusFilter">
+                    <option value="">All SLA Status</option>
+                    <option value="Within SLA">Within SLA</option>
+                    <option value="Warning">Warning</option>
+                    <option value="Breached">Breached</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Excluded">Excluded</option>
+                </select>
+
+            </div>
+
+            <!-- SLA TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Customer</th>
+                            <th>Priority</th>
+                            <th>Response SLA</th>
+                            <th>Resolution SLA</th>
+                            <th>Time Remaining</th>
+                            <th>SLA Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="slaTableBody">
+                        <!-- JavaScript loads records -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SLA DETAILS MODAL -->
+    <div class="sla-modal" id="slaDetailsModal">
+
+        <div class="sla-modal-content">
+
+            <button
+                class="close-btn"
+                onclick="closeSLADetails()">
+                &times;
+            </button>
+
+            <h2>SLA Ticket Details</h2>
+
+            <div id="slaDetails"></div>
+
+            <button
+                onclick="closeSLADetails()"
+                class="close-modal-btn">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/sla.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>

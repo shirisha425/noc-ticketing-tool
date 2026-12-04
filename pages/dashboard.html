@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC Ticketing Tool - Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>NOC TICKETING</h2>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="tickets.html">All Tickets</a>
+            <a href="create-ticket.html">Create Ticket</a>
+            <a href="events.html">Alarm & Events</a>
+            <a href="incidents.html">Incident Management</a>
+            <a href="sla.html">SLA Management</a>
+            <a href="changes.html">Change Requests</a>
+            <a href="problems.html">Problem & RCA</a>
+            <a href="assets.html">Assets & Inventory</a>
+            <a href="knowledge-base.html">Knowledge Base</a>
+            <a href="reports.html">Reports & MIS</a>
+            <a href="users.html">Users & Roles</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Network Operations Center Overview</p>
+            </div>
+
+            <div class="admin-info">
+                <span>Welcome, NOC Admin</span>
+                <button class="logout-btn" onclick="logoutAdmin()">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Tickets</h3>
+                <h2 id="totalTickets">0</h2>
+                <p>All registered tickets</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Open Tickets</h3>
+                <h2 id="openTickets">0</h2>
+                <p>New and assigned tickets</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>In Progress</h3>
+                <h2 id="progressTickets">0</h2>
+                <p>Tickets under investigation</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Resolved Tickets</h3>
+                <h2 id="resolvedTickets">0</h2>
+                <p>Successfully resolved</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Closed Tickets</h3>
+                <h2 id="closedTickets">0</h2>
+                <p>Completed tickets</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Active Alarms</h3>
+                <h2 id="activeAlarms">0</h2>
+                <p>Unresolved network events</p>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="chart-grid">
+
+            <div class="chart-panel">
+                <h2>Ticket Status Overview</h2>
+                <div class="chart-container">
+                    <canvas id="ticketStatusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-panel">
+                <h2>Ticket Priority Overview</h2>
+                <div class="chart-container">
+                    <canvas id="ticketPriorityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-panel">
+                <h2>Alarm Severity Overview</h2>
+                <div class="chart-container">
+                    <canvas id="alarmSeverityChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RECENT TICKETS -->
+        <section class="dashboard-panel recent-tickets">
+
+            <div class="panel-header">
+                <h2>Recent Tickets</h2>
+                <a href="tickets.html">View All Tickets</a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Customer</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Assigned Team</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentTicketsBody">
+                        <tr>
+                            <td colspan="7">Loading tickets...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- RECENT ALARM EVENTS -->
+        <section class="dashboard-panel recent-events">
+
+            <div class="panel-header">
+                <h2>Recent Alarm Events</h2>
+                <a href="events.html">View All Events</a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Device Name</th>
+                            <th>Description</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Ticket ID</th>
+                            <th>Event Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentEventsBody">
+                        <tr>
+                            <td colspan="7">Loading events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- AUTHENTICATION -->
+<script src="../js/auth-guard.js"></script>
+
+<!-- CHART.JS LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="../js/dashboard.js"></script>
+
+<!-- LOGOUT -->
+<script>
+function logoutAdmin() {
+
+    sessionStorage.removeItem("nocAdminLoggedIn");
+    localStorage.removeItem("nocAdminRemembered");
+
+    window.location.href = "admin-login.html";
+
+}
+</script>
+
+</body>
+</html>

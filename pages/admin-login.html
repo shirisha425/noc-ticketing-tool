@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC Admin Login</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="login-body">
+
+    <div class="login-card">
+
+        <div class="brand-mark">NOC</div>
+
+        <h1>NOC Ticketing Tool</h1>
+        <p class="muted">Sign in to your operations workspace</p>
+
+        <form id="loginForm">
+
+            <label for="userId">User ID</label>
+            <input
+                type="text"
+                id="userId"
+                placeholder="Enter admin"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="button"
+                        class="text-button"
+                        id="togglePassword">
+                    Show
+                </button>
+            </div>
+
+            <label class="remember">
+                <input type="checkbox" id="rememberMe">
+                Remember me
+            </label>
+
+            <button type="submit" class="primary full">
+                Login
+            </button>
+
+            <p id="loginMessage" class="form-message"></p>
+
+        </form>
+
+        <div class="demo-hint">
+            Demo Login:<br>
+            User ID: <b>admin</b><br>
+            Password: <b>Admin@123</b>
+        </div>
+
+    </div>
+
+    <script src="../js/login.js"></script>
+
+</body>
+</html>

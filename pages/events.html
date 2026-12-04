@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm & Events | NOC Ticketing Tool</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/events.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>NOC TOOL</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="tickets.html">All Tickets</a>
+    <a href="create-ticket.html">Create Ticket</a>
+    <a href="events.html" class="active">Alarm & Events</a>
+    <a href="incidents.html">Incident Management</a>
+    <a href="sla.html">SLA Management</a>
+    <a href="changes.html">Change Requests</a>
+    <a href="problems.html">Problem & RCA</a>
+    <a href="assets.html">Assets & Inventory</a>
+    <a href="knowledge-base.html">Knowledge Base</a>
+    <a href="reports.html">Reports & MIS</a>
+    <a href="users.html">Users & Roles</a>
+    <a href="settings.html">Settings</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <h2>Alarm & Events Management</h2>
+
+        <div>
+            <span>NOC Admin</span>
+            <button onclick="logoutAdmin()">Logout</button>
+        </div>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section class="event-summary">
+
+        <div class="event-card">
+            <h3 id="totalEvents">0</h3>
+            <p>Total Events</p>
+        </div>
+
+        <div class="event-card critical">
+            <h3 id="criticalEvents">0</h3>
+            <p>Critical</p>
+        </div>
+
+        <div class="event-card major">
+            <h3 id="majorEvents">0</h3>
+            <p>Major</p>
+        </div>
+
+        <div class="event-card warning">
+            <h3 id="warningEvents">0</h3>
+            <p>Warning</p>
+        </div>
+
+        <div class="event-card resolved">
+            <h3 id="resolvedEvents">0</h3>
+            <p>Resolved</p>
+        </div>
+
+    </section>
+
+    <!-- EVENTS TABLE -->
+    <section class="events-container">
+
+        <div class="events-heading">
+            <h2>Network Events</h2>
+
+            <button class="refresh-btn" onclick="renderEvents()">
+                Refresh
+            </button>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="event-filters">
+
+            <input
+                type="text"
+                id="eventSearch"
+                placeholder="Search Event ID or Device or Ticket ID"
+            >
+
+            <select id="severityFilter">
+                <option value="">All Severities</option>
+                <option value="Critical">Critical</option>
+                <option value="Major">Major</option>
+                <option value="Warning">Warning</option>
+                <option value="Minor">Minor</option>
+            </select>
+
+            <select id="eventStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Acknowledged">Acknowledged</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event ID</th>
+                        <th>Device Name</th>
+                        <th>Event Description</th>
+                        <th>Severity</th>
+                        <th>Event Status</th>
+                        <th>Generated Ticket ID</th>
+                        <th>Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="eventTableBody"></tbody>
+            </table>
+
+        </div>
+
+        <p id="noEvents" hidden>No events found.</p>
+
+    </section>
+
+</div>
+
+<!-- EVENT DETAILS MODAL -->
+<div id="eventModal" class="event-modal">
+
+    <div class="event-modal-content">
+
+        <button class="close-btn" onclick="closeEventModal()">
+            ×
+        </button>
+
+        <h2>Event Details</h2>
+
+        <div id="eventDetails"></div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="../js/auth-guard.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/events.js"></script>
+
+<script>
+function logoutAdmin() {
+    sessionStorage.removeItem("nocAdminLoggedIn");
+    localStorage.removeItem("nocAdminRemembered");
+    window.location.href = "admin-login.html";
+}
+</script>
+
+</body>
+</html>

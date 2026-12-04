@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Tickets | NOC Ticketing Tool</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tickets.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>NOC TOOL</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="tickets.html" class="active">All Tickets</a>
+    <a href="create-ticket.html">Create Ticket</a>
+    <a href="events.html">Alarm & Events</a>
+    <a href="incidents.html">Incident Management</a>
+    <a href="sla.html">SLA Management</a>
+    <a href="changes.html">Change Requests</a>
+    <a href="problems.html">Problem & RCA</a>
+    <a href="assets.html">Assets & Inventory</a>
+    <a href="knowledge-base.html">Knowledge Base</a>
+    <a href="reports.html">Reports & MIS</a>
+    <a href="users.html">Users & Roles</a>
+    <a href="settings.html">Settings</a>
+</div>
+
+
+<div class="main-content">
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div>
+            <h2>All Tickets</h2>
+            <p>Monitor and manage customer tickets</p>
+        </div>
+
+        <div>
+            <span>NOC Admin</span>
+            <button type="button" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </header>
+
+
+    <!-- SUMMARY CARDS -->
+    <section class="ticket-summary">
+
+        <div class="summary-card">
+            <h3 id="totalTickets">0</h3>
+            <p>Total Tickets</p>
+        </div>
+
+        <div class="summary-card">
+            <h3 id="openTickets">0</h3>
+            <p>Open Tickets</p>
+        </div>
+
+        <div class="summary-card">
+            <h3 id="progressTickets">0</h3>
+            <p>In Progress</p>
+        </div>
+
+        <div class="summary-card">
+            <h3 id="closedTickets">0</h3>
+            <p>Closed Tickets</p>
+        </div>
+
+    </section>
+
+
+    <!-- TICKET TABLE -->
+    <section class="ticket-container">
+
+        <div class="ticket-heading">
+            <div>
+                <h2>Ticket List</h2>
+                <p>View, search and manage all registered tickets.</p>
+            </div>
+
+            <a href="create-ticket.html" class="create-btn">
+                + Create Ticket
+            </a>
+        </div>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="filters">
+
+            <input
+                type="text"
+                id="searchTicket"
+                placeholder="Search ticket ID, customer or engineer..."
+            >
+
+            <select id="priorityFilter">
+                <option value="">All Priorities</option>
+                <option value="P1">P1 - Critical</option>
+                <option value="P2">P2 - High</option>
+                <option value="P3">P3 - Medium</option>
+                <option value="P4">P4 - Low</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Pending">Pending</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Customer</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Assigned Team</th>
+                        <th>Assigned Engineer</th>
+                        <th>Status</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticketTableBody">
+                    <!-- Ticket records loaded using tickets.js -->
+                </tbody>
+            </table>
+
+        </div>
+
+
+        <!-- EMPTY MESSAGE -->
+        <p id="emptyMessage" class="empty-message" hidden>
+            No tickets found.
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- TICKET DETAILS MODAL -->
+<div id="ticketModal" class="modal">
+
+    <div class="modal-content">
+
+        <button
+            type="button"
+            class="close-btn"
+            onclick="closeTicketModal()"
+            aria-label="Close ticket details"
+        >
+            ×
+        </button>
+
+        <h2>Ticket Details</h2>
+
+        <div id="ticketDetails">
+            <!-- Ticket details loaded using tickets.js -->
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="../js/auth-guard.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/tickets.js"></script>
+
+<script>
+function logoutAdmin() {
+    sessionStorage.removeItem("nocAdminLoggedIn");
+    localStorage.removeItem("nocAdminRemembered");
+
+    window.location.href = "admin-login.html";
+}
+</script>
+
+</body>
+</html>

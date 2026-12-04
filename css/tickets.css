@@ -1,0 +1,638 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263445;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #17263c;
+    padding: 22px 15px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar h2 {
+    color: white;
+    margin: 0 0 25px;
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: #dce4ef;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2878d0;
+    color: white;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    margin-left: 245px;
+    padding: 25px;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   TOP HEADER
+===================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 7px #0000000d;
+}
+
+.topbar h2 {
+    margin: 0 0 5px;
+    font-size: 23px;
+}
+
+.topbar p {
+    margin: 0;
+    color: #697586;
+    font-size: 13px;
+}
+
+.topbar span {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.topbar button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 12px;
+}
+
+.topbar button:hover {
+    background: #bd2635;
+}
+
+
+/* =====================================
+   TICKET SUMMARY
+===================================== */
+
+.ticket-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 8px;
+    border-left: 4px solid #2878d0;
+    box-shadow: 0 2px 7px #0000000d;
+    transition: transform 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+}
+
+.summary-card h3 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #2878d0;
+}
+
+.summary-card p {
+    margin: 0;
+    color: #697586;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   TICKET CONTAINER
+===================================== */
+
+.ticket-container {
+    background: white;
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px #0000000d;
+}
+
+.ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.ticket-heading h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.ticket-heading p {
+    margin: 0;
+    color: #697586;
+    font-size: 13px;
+}
+
+.create-btn {
+    display: inline-block;
+    background: #2878d0;
+    color: white;
+    padding: 11px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.create-btn:hover {
+    background: #1c60ac;
+}
+
+
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    padding: 11px 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 5px;
+    min-width: 180px;
+    background: white;
+    color: #263445;
+    outline: none;
+    font-size: 13px;
+}
+
+.filters input {
+    flex: 1;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #2878d0;
+    box-shadow: 0 0 0 2px #2878d01a;
+}
+
+
+/* =====================================
+   TICKET TABLE
+===================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8edf2;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1150px;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e8edf2;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    background: #f0f4f8;
+    color: #263445;
+    font-weight: bold;
+}
+
+td {
+    color: #526174;
+}
+
+tbody tr:hover {
+    background: #f8fbff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.status-badge,
+.priority-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-badge {
+    background: #e7efff;
+    color: #245da8;
+}
+
+.status-badge.new {
+    background: #e7efff;
+    color: #245da8;
+}
+
+.status-badge.assigned {
+    background: #e5f4ff;
+    color: #0875b8;
+}
+
+.status-badge.in-progress {
+    background: #fff0d6;
+    color: #a65d00;
+}
+
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.resolved {
+    background: #d9f5e5;
+    color: #187343;
+}
+
+.status-badge.closed {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+
+/* =====================================
+   PRIORITY BADGES
+===================================== */
+
+.priority-badge {
+    background: #fff0d6;
+    color: #a65d00;
+}
+
+.priority-badge.p1 {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+.priority-badge.p2 {
+    background: #ffebd6;
+    color: #c45a00;
+}
+
+.priority-badge.p3 {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.priority-badge.p4 {
+    background: #e5f4e8;
+    color: #28783c;
+}
+
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.action-btn {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 2px;
+    font-size: 12px;
+}
+
+.view-btn {
+    background: #2878d0;
+    color: white;
+}
+
+.view-btn:hover {
+    background: #1c60ac;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #bd2635;
+}
+
+
+/* =====================================
+   STATUS SELECT
+===================================== */
+
+.status-select {
+    padding: 7px;
+    border: 1px solid #d5dce5;
+    border-radius: 4px;
+    background: white;
+    color: #263445;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   EMPTY MESSAGE
+===================================== */
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   TICKET DETAILS MODAL
+===================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 1000;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    max-width: 750px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 28px;
+    border-radius: 9px;
+    position: relative;
+    box-shadow: 0 5px 25px #00000026;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #17263c;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: #555;
+}
+
+.close-btn:hover {
+    color: #dc3545;
+}
+
+
+/* =====================================
+   TICKET DETAILS CONTENT
+===================================== */
+
+#ticketDetails {
+    color: #263445;
+    line-height: 1.6;
+}
+
+#ticketDetails h3 {
+    color: #17263c;
+    margin-top: 22px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8edf2;
+}
+
+#ticketDetails p {
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+#ticketDetails input,
+#ticketDetails select,
+#ticketDetails textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #d5dce5;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+#ticketDetails button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 5px;
+    background: #2878d0;
+    color: white;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#ticketDetails button:hover {
+    background: #1c60ac;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+    }
+
+    .ticket-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ticket-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    .ticket-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-content {
+        padding: 20px;
+        margin: 15px auto;
+    }
+}
+
+/* =========================================
+   TICKET AUDIT TIMELINE
+========================================= */
+
+.audit-timeline {
+    margin: 20px 0;
+    padding-left: 20px;
+    border-left: 3px solid #2878d0;
+}
+
+.audit-item {
+    position: relative;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    background: #f5f8fc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.audit-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 17px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2878d0;
+    border: 3px solid #ffffff;
+}
+
+.audit-item h4 {
+    margin: 0 0 8px;
+    color: #17263c;
+    font-size: 15px;
+}
+
+.audit-item p {
+    margin: 6px 0;
+    color: #333333;
+    font-size: 14px;
+}
+
+.audit-item small {
+    display: block;
+    margin-top: 6px;
+    color: #667085;
+    font-size: 12px;
+}
+
+
+
+@media (max-width: 400px) {
+
+    .ticket-summary {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC Portal - Assets & Inventory</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/assets.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <h2>NOC TICKETING</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tickets.html">All Tickets</a>
+            <a href="create-ticket.html">Create Ticket</a>
+            <a href="events.html">Alarm & Events</a>
+            <a href="incidents.html">Incident Management</a>
+            <a href="sla.html">SLA Management</a>
+            <a href="changes.html">Change Requests</a>
+            <a href="problems.html">Problem & RCA</a>
+            <a href="assets.html" class="active">Assets & Inventory</a>
+            <a href="knowledge-base.html">Knowledge Base</a>
+            <a href="reports.html">Reports & MIS</a>
+            <a href="users.html">Users & Roles</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1>Assets & Inventory</h1>
+                <p>Manage and monitor your network assets</p>
+            </div>
+            <div class="admin-info">
+                <span>Welcome, NOC Admin</span>
+                <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="asset-summary">
+
+            <div class="asset-card">
+                <div class="card-icon blue">▣</div>
+                <div>
+                    <h3 id="totalAssets">0</h3>
+                    <p>Total Assets</p>
+                </div>
+            </div>
+
+            <div class="asset-card">
+                <div class="card-icon green">✓</div>
+                <div>
+                    <h3 id="activeAssets">0</h3>
+                    <p>Active Assets</p>
+                </div>
+            </div>
+
+            <div class="asset-card">
+                <div class="card-icon orange">⚙</div>
+                <div>
+                    <h3 id="maintenanceAssets">0</h3>
+                    <p>Under Maintenance</p>
+                </div>
+            </div>
+
+            <div class="asset-card">
+                <div class="card-icon red">!</div>
+                <div>
+                    <h3 id="inactiveAssets">0</h3>
+                    <p>Inactive Assets</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ASSET INVENTORY -->
+        <section class="asset-container">
+
+            <div class="asset-heading">
+                <div>
+                    <h2>Asset Inventory</h2>
+                    <p>View and manage all registered assets</p>
+                </div>
+
+                <button class="add-asset-btn" onclick="openAssetForm()">
+                    + Add New Asset
+                </button>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="asset-filters">
+
+                <input
+                    type="text"
+                    id="assetSearch"
+                    placeholder="Search by name, ID or IP address">
+
+                <select id="assetTypeFilter">
+                    <option value="">All Asset Types</option>
+                    <option value="Router">Router</option>
+                    <option value="Switch">Switch</option>
+                    <option value="Server">Server</option>
+                    <option value="Firewall">Firewall</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="assetStatusFilter">
+                    <option value="">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Under Maintenance">Under Maintenance</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset ID</th>
+                            <th>Asset Name</th>
+                            <th>Type</th>
+                            <th>IP Address</th>
+                            <th>Location</th>
+                            <th>Assigned Team</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assetTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+    <!-- ADD ASSET MODAL -->
+    <div id="assetFormModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Add New Asset</h2>
+                    <p>Enter the asset information below</p>
+                </div>
+
+                <button type="button" class="close-btn"
+                    onclick="closeAssetForm()">×</button>
+            </div>
+
+            <form id="assetForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="assetName">Asset Name *</label>
+                        <input type="text" id="assetName"
+                            placeholder="Enter asset name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetType">Asset Type *</label>
+                        <select id="assetType" required>
+                            <option value="">Select asset type</option>
+                            <option value="Router">Router</option>
+                            <option value="Switch">Switch</option>
+                            <option value="Server">Server</option>
+                            <option value="Firewall">Firewall</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetSerial">Serial Number</label>
+                        <input type="text" id="assetSerial"
+                            placeholder="Enter serial number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetIP">IP Address</label>
+                        <input type="text" id="assetIP"
+                            placeholder="Example: 192.168.1.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetLocation">Location *</label>
+                        <input type="text" id="assetLocation"
+                            placeholder="Enter location" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetTeam">Assigned Team *</label>
+                        <input type="text" id="assetTeam"
+                            placeholder="Enter team name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetManufacturer">Manufacturer</label>
+                        <input type="text" id="assetManufacturer"
+                            placeholder="Enter manufacturer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetModel">Model</label>
+                        <input type="text" id="assetModel"
+                            placeholder="Enter model">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="assetStatus">Asset Status</label>
+                        <select id="assetStatus">
+                            <option value="Active">Active</option>
+                            <option value="Under Maintenance">Under Maintenance</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="assetNotes">Description / Notes</label>
+                        <textarea id="assetNotes"
+                            placeholder="Enter asset description"></textarea>
+                    </div>
+
+                </div>
+
+                <p id="assetFormMessage"></p>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn"
+                        onclick="closeAssetForm()">Cancel</button>
+
+                    <button type="submit" class="save-btn">
+                        Save Asset
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- VIEW ASSET MODAL -->
+    <div id="assetDetailsModal" class="modal">
+
+        <div class="modal-content details-content">
+
+            <div class="modal-header">
+                <h2>Asset Details</h2>
+                <button type="button" class="close-btn"
+                    onclick="closeAssetDetails()">×</button>
+            </div>
+
+            <div id="assetDetails"></div>
+
+            <div class="form-group">
+                <label for="updateAssetStatus">Update Status</label>
+                <select id="updateAssetStatus">
+                    <option value="Active">Active</option>
+                    <option value="Under Maintenance">Under Maintenance</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn"
+                    onclick="closeAssetDetails()">Close</button>
+
+                <button type="button" class="save-btn"
+                    onclick="saveAssetUpdate()">Update Status</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/assests.js"></script>
+
+    <script>
+        function logoutAdmin() {
+            sessionStorage.removeItem("nocAdminLoggedIn");
+            localStorage.removeItem("nocAdminRemembered");
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
+</body>
+</html>
