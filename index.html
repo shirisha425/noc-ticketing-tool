@@ -65,15 +65,17 @@
 
     <div class="loading-container">
         <h2>NOC Ticketing Tool</h2>
-        <p>Redirecting to login page...</p>
+        <p>Opening NOC Ticketing Tool...</p>
         <div class="loader"></div>
     </div>
 
     <script>
+        const isGitHubPages =
+            window.location.hostname.endsWith(".github.io");
         const isLoggedIn =
             sessionStorage.getItem("nocAdminLoggedIn") === "true";
 
-        if (isLoggedIn) {
+        if (isGitHubPages || isLoggedIn) {
             window.location.replace("pages/dashboard.html");
         } else {
             window.location.replace("pages/admin-login.html");

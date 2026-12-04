@@ -2,6 +2,10 @@
 // NOC LOGIN AUTHENTICATION GUARD
 
 (function () {
+    if (window.location.hostname.endsWith(".github.io")) {
+        return;
+    }
+
     const isLoggedIn =
         sessionStorage.getItem("nocAdminLoggedIn") === "true";
 

@@ -8,6 +8,7 @@ HOW TO RUN
 4. Login with:
    User ID: admin
    Password: Admin@123
+5. On GitHub Pages, the demo opens directly without a login screen.
 
 PAGES INCLUDED
 - Admin Login
@@ -45,6 +46,7 @@ FEATURES
 IMPORTANT LIMITATIONS
 This is a frontend prototype for demonstration and learning. Data is stored only in the current browser's localStorage. It is not shared across users or devices.
 The login credentials are hard-coded demo credentials and are NOT secure.
+The public GitHub Pages demo does not enforce the demo login; it is not suitable for confidential information.
 There is no backend, database, server-side access control, live NMS integration, email/SMS notification, attachment upload, contract-aware SLA engine, audit-grade ticket retention, or production-ready role permissions.
 Do not enter real customer, confidential company, or network information.
 For production, add a backend/API, database, secure authentication, authorization, audit logs, backups, and integrations approved by your organization.
